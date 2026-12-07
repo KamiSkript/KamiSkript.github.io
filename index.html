@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kami">
+<title>Kami – Start</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314161b'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='%23d9b35b' font-family='Georgia,serif' font-weight='700'>K</text></svg>">
+<style>
+:root{--bg:#14161b;--card:#1d2027;--line:#2c313b;--text:#e9e6df;--muted:#9a9790;--gold:#d9b35b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -200px,#232733,var(--bg));color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:max(32px,env(safe-area-inset-top)) 18px 40px}
+main{width:100%;max-width:560px}
+header{margin:24px 4px 26px}
+h1{margin:0;font:700 30px/1.1 Georgia,"Times New Roman",serif;letter-spacing:.5px}
+h1 span{color:var(--gold)}
+#greet{color:var(--muted);margin-top:6px;font-size:15px}
+.tiles{display:grid;gap:14px}
+a.tile{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
+a.tile:hover,a.tile:focus-visible{border-color:var(--gold);transform:translateY(-1px);outline:none}
+a.tile:active{transform:scale(.99)}
+.ico{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:28px}
+.t1 .ico{background:#1f3a5a}.t2 .ico{background:#4a2a24}
+.txt b{display:block;font-size:18px}
+.txt small{color:var(--muted);font-size:14px}
+.arrow{margin-left:auto;color:var(--muted);font-size:22px}
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span>Kami</span>'s Programme</h1>
+    <div id="greet">Willkommen</div>
+  </header>
+  <nav class="tiles">
+    <a class="tile t1" href="https://kamiskript.github.io/fahrplan/">
+      <div class="ico">🚌</div>
+      <div class="txt"><b>Fahrplan</b><small>Bus zur Arbeit und zur Berufsschule</small></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="tile t2" href="https://kamiskript.github.io/painting-guides/">
+      <div class="ico">🖌️</div>
+      <div class="txt"><b>Painting Guides</b><small>Bemalanleitungen nach Fraktion</small></div>
+      <div class="arrow">›</div>
+    </a>
+  </nav>
+  <footer>kamiskript.github.io</footer>
+</main>
+<script>
+const h = new Date().getHours();
+document.getElementById("greet").textContent = h < 11 ? "Guten Morgen" : h < 18 ? "Guten Tag" : "Guten Abend";
+</script>
+</body>
+</html>
